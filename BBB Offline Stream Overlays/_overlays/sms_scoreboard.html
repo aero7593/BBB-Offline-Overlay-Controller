@@ -1,0 +1,182 @@
+<html>
+
+    <head>
+
+        <script src="../js/smsScoreboard.js" text="text/javascript" charset="utf-8"></script>
+        <script src="../js/jquery-3.6.3.min.js" text="text/javascript" charset="utf-8"></script>
+        <script src="../js/greensock-js/src/minified/TweenMax.min.js" text="text/javascript" charset="utf-8"></script>
+        
+        <style text="text/CSS">
+
+            @font-face {
+                font-family: "Bitter Italic";
+                src: url(../fonts/Bitter/BITTER-ITALIC.TTF);
+            }
+
+            @font-face {
+                font-family: "Bitter Bold";
+                src: url(../fonts/Bitter/BITTER-BOLD.TTF);
+            }
+
+            body{
+                width: 1920px;
+                height: 1080px;
+                overflow: hidden;
+                background: transparent;
+                padding: 0px;
+                margin: 0px;
+                color: black;
+                font-family: "Bitter Bold";
+            }
+
+            .scoreboard{
+                position: absolute;
+                width: 1920px;
+                height: 250px;
+                left: 0px;
+                top: 0px;
+            }
+
+            .wrappers{
+                position: absolute;
+                width: 175px;
+                height: 50px;
+            }
+
+            #p1Wrapper{
+                left: 565px;
+                top: 44px;
+                font-size: 46px;
+            }
+
+            #p1Score{
+                position: absolute;
+                left: 510px;
+                top: 44px;
+                
+            }
+
+            #p2Wrapper{
+                left: 1180px;
+                top: 44px;
+                text-align: right;
+                font-size: 46px;
+            }
+
+            #p2Score{
+                position: absolute;
+                left: 1360px; 
+                top: 44px;
+            }
+
+            #roundWrapper{
+                position: absolute;
+                width: 340px;
+                height: 50px;
+                left: 790px;
+                top: 1010px;
+                font-size: 40px;
+            }
+
+            .scores, .teams, .names, #roundWrapper{
+                line-height: 46px;
+                text-align: center;
+            }
+
+            .names, .teams, #roundWrapper{
+                color: white;
+                text-shadow: 1px 1px 10px black;
+            }
+
+            .scores{
+                font-size: 40px;
+                width: 50px;
+                height: 50px;
+                
+            }
+
+            .pronouns{
+                font-family: "Bitter Italic";
+                color: white;
+                text-shadow: 1px 1px 10px black;
+                font-size: 20px;
+                width: 100px;
+            }
+
+            #p1Pronouns{
+                position:absolute;
+                left: 750px;
+                top: 54px;
+                text-align: right;
+            }
+
+            #p2Pronouns{
+                position:absolute;
+                left: 1065px;
+                top: 53px;
+                text-align: left;
+            }
+
+            .logos{
+                width: 160px;
+                height: 160px;
+                position: absolute;
+                left: 880px;
+                top: 900px;
+                opacity: 70%;
+                display: none;
+            }
+
+
+        </style>
+
+
+    </head>
+
+    <body>
+
+        <div id="scoreboardBackground">
+            <!-- Animations/Backgrounds for scoreboard -->
+            <video id="namesAndScoresBG" class="scoreboard" type="video/webm" width="1920" height="100"></video>
+            <video id="roundCountBG" class="scoreboard" type="video/webm" width="1920" height="100"></video>
+            
+            
+        </div>
+
+        <div id="scoreboardText">
+            <div id="leftWrapper" class="namesAndScores, wrappers">
+                <span id="p1Score" class="scores"></span>
+                <span id="p1Wrapper" class="wrappers">
+                    <span id="p1Team" class="teams"></span>
+                    <span id="p1Name" class="names"></span>
+                </span>
+                <span id="p1Pronouns" class="pronouns"></span>
+            </div>
+
+            <div id="rightWrapper" class="namesAndScores, wrappers">
+                <span id="p2Score" class="scores"></span>
+                <span id="p2Wrapper" class="wrappers">
+                    <span id="p2Team" class="teams"></span>
+                    <span id="p2Name" class="names"></span>
+                </span>
+                <span id="p2Pronouns" class="pronouns"></span>
+            </div>
+
+            <div id="roundWrapper">
+                <span id="round"></span>
+            </div>
+        </div>
+
+
+        <script text="text/javascript">
+            var nameSize = '46px';
+            var scoreSize = '40px';
+            var roundSize = '40px';
+            var logoTime = 500;
+
+        </script>
+
+
+    </body>
+
+</html>

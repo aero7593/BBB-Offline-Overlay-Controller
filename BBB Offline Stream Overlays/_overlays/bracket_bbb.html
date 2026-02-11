@@ -1,0 +1,247 @@
+<html>
+
+<head>
+
+	<script src="../js/bracket_bbb.js" type="text/javascript" charset="utf-8"></script>
+	<script src="../js/jquery-3.3.1.min.js" type="text/javascript" charset="utf-8"></script>
+	<script src="../js/greensock-js/src/minified/TweenMax.min.js" type="text/javascript" charset="utf-8"></script>
+
+<style text="text/CSS">
+
+	@font-face {
+		src: url('../fonts/Bitter/Bitter-Bold.ttf');
+		font-family: "Bitter";
+	}
+	
+	body {
+		width: 1920px;
+		height: 1080px;
+		overflow: hidden;
+		background: transparent;
+		padding: 0px;
+		margin: 0px;
+		
+	}
+	
+	.layover {
+		left: 0px;		
+		top: 0px;
+		width: 1920px;
+		height: 1080px;
+	}
+	
+		
+	.name {
+		position: absolute;
+		width: 221px;
+		height: 40px;
+		line-height: 40px;
+		text-align: left;
+		font-family: "Bitter";
+		font-size: 25px;
+		color: white;
+		opacity: 0;
+		
+	}	
+	
+	
+
+	#w1Top8 {
+		left: 210px;
+		top: 240px;
+	}
+	
+	#w2Top8 {
+		left: 220px;
+		top: 300px;
+
+	}
+	
+	#w3Top8 {
+		left: 245px;
+		top: 535px;
+		
+	}	
+	
+	#w4Top8 {
+		left: 255px;
+		top: 595px;
+		
+	}
+	
+	#w1WF {
+		left: 735px;
+		top: 393px;
+	
+	}	
+	
+	#w2WF {
+		left: 745px;
+		top: 453px;
+	
+	}	
+	
+	#w1GF {
+		left: 1225px;
+		top: 393px;
+	
+	}	
+	
+	#w2GF {
+		left: 1235px;
+		top: 453px;
+	
+	}	
+	
+	#w1GFR {
+		left: 900px;
+		top: 142px;
+	
+	}	
+	
+	#w2GFR {
+		left: 910px;
+		top: 203px;
+	
+	}	
+	
+	#l1Top8R1 {
+		left: 170px;
+		top: 772px;
+		
+	}
+	
+	#l2Top8R1 {
+		left: 160px;
+		top: 825px;
+		
+	}
+	
+	#l3Top8R1 {
+		left: 140px;
+		top: 917px;
+		
+	}
+	
+	#l4Top8R1 {
+		left: 130px;
+		top: 970px;
+		
+	}	
+	
+	#l1Top8R2 {
+		left: 570px;
+		top: 774px;
+	
+	}	
+	
+	#l2Top8R2 {
+		left: 560px;
+		top: 827px;
+	
+	}		
+	
+	#l3Top8R2 {
+		left: 537px;
+		top: 919px;
+	
+	}
+	
+	#l4Top8R2 {
+		left: 525px;
+		top: 972px;
+	
+	}	
+	
+	#l1LSF {
+		left: 985px;
+		top: 853px;
+	
+	}	
+	
+	#l2LSF {
+		left: 975px;
+		top: 906px;
+	
+	}		
+	
+	#l1LF {
+		left: 1410px;
+		top: 853px;
+	
+	}	
+	
+	#l2LF {
+		left: 1400px;
+		top: 906px;
+	
+	}	
+		
+	.champ {
+		position: absolute;
+		width: 261px;
+		height: 46px;
+		line-height: 46px;
+		text-align: center;
+		font-family: "Bitter";
+		font-size: 30px;
+		color: white;
+		opacity: 0;
+	}	
+		
+	#w1Champ {
+		left: 1515px;
+		top: 625px;
+	
+	}	
+	
+</style>
+
+</head>
+
+<body>
+	
+	<div id="commentary">
+		<span id="w1Top8" class="name"></span>
+		<span id="w2Top8" class="name"></span>
+		<span id="w3Top8" class="name"></span>
+		<span id="w4Top8" class="name"></span>
+		<span id="l1Top8R1" class="name"></span>
+		<span id="l2Top8R1" class="name"></span>
+		<span id="l3Top8R1" class="name"></span>
+		<span id="l4Top8R1" class="name"></span>
+		<span id="w1WF" class="name"></span>
+		<span id="w2WF" class="name"></span>		
+		<span id="l1Top8R2" class="name"></span>
+		<span id="l2Top8R2" class="name"></span>
+		<span id="l3Top8R2" class="name"></span>
+		<span id="l4Top8R2" class="name"></span>		
+		<span id="l1LSF" class="name"></span>	
+		<span id="l2LSF" class="name"></span>	
+		<span id="l1LF" class="name"></span>	
+		<span id="l2LF" class="name"></span>		
+		<span id="w1GF" class="name"></span>
+		<span id="w2GF" class="name"></span>	
+		<span id="w1GFR" class="name"></span>
+		<span id="w2GFR" class="name"></span>		
+		<span id="w1Champ" class="champ"></span>		
+		
+	</div>
+
+
+<script type="text/javascript">
+
+	var nameSize = '25px'; //default font size of name wrappers, should match 'font-size' value of .wrappers
+	var rdSize = '22px'; //default font size of round container, should match 'font-size' value of #round
+	var c1Move = '+90px'; //distance on x-axis that P1 name should initially be set to prior to load-in animation
+	var c2Move = '-90px'; //distance on x-axis that P2 name should initially be set to prior to load-in animation
+	var nameTime = .6; //amount of time in seconds that the load-in animation for names takes
+	var nameDelay = .1; //amount of time in seconds that the load-in animation for names is delayed before starting
+
+
+</script>
+
+
+</body>
+
+</html>

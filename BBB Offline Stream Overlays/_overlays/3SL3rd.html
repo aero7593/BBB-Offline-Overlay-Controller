@@ -1,0 +1,102 @@
+<html>
+
+    <head>
+
+        <script src="../js/lowerThird.js" text="text/javascript" charset="utf-8"></script>
+        <script src="../js/jquery-3.6.3.min.js" text="text/javascript" charset="utf-8"></script>
+        <script src="../js/greensock-js/src/minified/TweenMax.min.js" text="text/javascript" charset="utf-8"></script>
+        
+        <style text="text/CSS">
+
+            @font-face {
+                font-family: "Bitter Italic";
+                src: url(../fonts/Bitter/BITTER-ITALIC.TTF);
+            }
+
+            @font-face {
+                font-family: "Bitter Bold";
+                src: url(../fonts/Bitter/BITTER-BOLD.TTF);
+            }
+
+            @font-face { src:url('../fonts/Strayhorn\ MT\ Extra\ Bold.ttf'); font-family: 'Strayhorn'; }
+
+            body{
+                width: 1920px;
+                height: 1080px;
+                overflow: hidden;
+                background: transparent;
+                padding: 0px;
+                margin: 0px;
+                color: white;
+                font-family: "Strayhorn";
+            }
+
+            .scoreboard{
+                position: absolute;
+                width: 1920px;
+                height: 400px;
+                left: 0px;
+                z-index: 1;
+            }
+
+            .wrappers{
+                position: absolute;
+                
+            }
+
+            .l3rdText{
+                position: absolute;
+                text-align: right;
+                vertical-align: auto;
+                width: 600px;
+                height: 75px;
+                line-height: 75px;
+                font-size: 60px;
+                z-index: 5;
+            }
+
+            #topText{
+                top: 925px;
+                left: 1275px;
+            }
+
+            #bottomText{
+                top: 985px;
+                left: 1275px;
+            }
+
+
+        </style>
+
+
+    </head>
+
+    <body>
+
+        
+
+        <div id="scoreboardText">
+            <div id="leftWrapper" class="namesAndScores, wrappers">
+                <span id="topText" class="l3rdText"></span>
+            </div>
+
+            <div id="rightWrapper" class="namesAndScores, wrappers">
+                <span id="bottomText" class="l3rdText"></span>
+            </div>
+        </div>
+
+        <div id="scoreboardBackground">
+            <!-- Animations/Backgrounds for scoreboard -->
+            <img src="../imgs/lowerThird.png" id="scoreboard" width="1920" height="1080">
+        </div>
+
+        <script text="text/javascript">
+            var topSize = '60px';
+            var bottomSize = '60px';
+
+        </script>
+
+
+    </body>
+
+</html>

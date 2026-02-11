@@ -1,0 +1,272 @@
+<html>
+
+	<head>
+		<script src='../js/jquery-3.3.1.min.js' type='text/javascript' charset='utf-8'></script>
+		<script src='../js/xjs.js' type='text/javascript' charset='utf-8'></script>
+		<script src='../js/gsap/TweenMax.js' type='text/javascript' charset='utf-8'></script>
+		<script src='../js/resizeText.js' type='text/javascript' charset='utf-8'></script>
+		<script src='../js/textUpdate.js' type='text/javascript' charset='utf-8'></script>
+		<script src='../js/gameref.js' type='text/javascript' charset='utf-8'></script>
+
+		<style text='text/CSS'>
+			
+			@font-face { src:url('../fonts/Strayhorn\ MT\ Extra\ Bold.ttf'); font-family: 'Strayhorn'; }
+
+			body {
+				width: 1920px;
+				height: 1080px;
+				margin: 0px;
+				padding: 0px;
+				overflow: hidden;
+				font-family: 'Strayhorn';
+				background: transparent;
+				color: transparent;
+				
+			}
+			
+			div {
+				position: absolute;
+			}
+
+			#board {
+				position: absolute;
+				width: 1920px;
+				height: 1080px;
+				left: 0px;
+				top: 0px;
+				z-index: 2;
+				opacity: 0;
+			}
+
+			#textWrapper {
+				position: absolute;
+				width: 900px;
+				left: 200px;
+				top: 575px;
+				opacity: 0;
+				z-index: 3;
+			}
+			
+			#text {
+				position: absolute;
+				width: 375px;
+				line-height: 75px;
+				height: 270px;
+				left: 885px;
+				top: 375px;
+				font-size: 75px;
+				opacity: 1;
+				text-align: left;
+				text-transform: uppercase;
+				-webkit-text-stroke: 2px white;
+			}
+			
+			#time {
+				position: absolute;
+				width: 120px;
+				height: 100px;
+				line-height: 100px;
+				left: 760px;
+				top: 740px;
+				font-size: 400px;
+				opacity: 0;
+				text-align: left;
+				-webkit-text-stroke: 5px white;
+			}
+			
+			#allWrapper {
+				display: none;
+			}
+
+		</style>
+
+	</head>
+
+	<body>
+		<div id='allWrapper'>
+			
+			<span id='text'></span>
+			<span id='time'></span>
+			
+		</div>
+
+		<script text='text/javascript'>
+			const init = () => {
+				$('#allWrapper').css('display','block');
+				
+				let firstUpdate = true;
+				let scObj;
+				const wrapper1 = $('#text');
+				const wrapperArray = [
+					wrapper1
+				];
+				let hidden = true;
+				const textSize = '75px';
+				const textWidth = '375px';
+				const textWidthDefault = '375px';
+				let timerEnable;
+						
+				const downtime = () => {
+					showCheck();
+					getText();
+					getTarget();
+					getTimer();
+				}
+
+				const getText = () => {
+					const text = scObj['downtime'];
+					
+					if (firstUpdate) {				
+						setTimeout(() => {
+							for (let i = 0; i < wrapperArray.length; i++) {
+								resizeText(wrapperArray[i]);
+							}
+						}, 20);
+						
+						if (timerEnable == 1 && $('#text').html() != '') {
+							$('#text').css('width', textWidth);
+							//TweenMax.set('#time', {css:{opacity: 1}});
+						}
+
+						TweenMax.to('#board', .3, {css:{opacity: 1}, delay: .2});
+						TweenMax.to('#textWrapper', .3, {css:{opacity: 1}, delay: .2});
+						//TweenMax.to('#logoWrapper', .3, {css:{opacity: 1}, delay: .2});
+						
+						firstUpdate = false;
+					} else {
+						changeFieldResize(wrapper1, 'text', text, textSize);
+					}
+				}
+
+				const getTarget = () => {
+					timerStart = scObj['timerStart'];
+					timerLength = scObj['timerLength'];
+					const timerArray = timerLength.split(':');
+					timerTarget = new Date((timerStart * 1000) + (timerArray[0] * 60 * 1000) + (timerArray[1] * 1000) + 1200);
+				}
+
+				const getTimer = () => {
+					const current = new Date();
+					let remainder = timerTarget - current;
+					if (remainder <= 0) {
+						$('#time').html('');
+						if (!hidden) {
+							hideTimer();
+						}
+					} else {
+						$('#time').html(getCountdown(remainder));
+					}
+				}
+
+				const getCountdown = (x) => {
+					let minutes = Math.floor(x / (60 * 1000) % 60);
+					let seconds = Math.floor(x / 1000 % 60);
+					let countdown = minutes + ':' + ('0' + seconds).slice(-2);
+					return countdown;
+				}
+
+				const showTimer = () => {
+					if (hidden && $('#time').text() != '') {
+						TweenMax.to('#textWrapper', .3, {css:{opacity: 0}, delay: 0, onComplete: () => {
+							TweenMax.to('#time', .3, {css:{opacity: 1}, delay: .4});
+							$('#text').css('width', textWidth);
+							$('#text').css('font-size', textSize);
+							setTimeout(() => {
+								resizeText(wrapper1);
+							}, 10)
+							TweenMax.to('#textWrapper', .3, {css:{opacity: 1}, delay: .4});
+						}});
+						hidden = false;
+					}
+				}
+
+				const hideTimer = () => {
+					if (!hidden) {
+						TweenMax.to('#textWrapper', .3, {css:{opacity: 0}, delay: 0, onComplete: () => {
+							TweenMax.set('#time', {css:{opacity: 0}, delay: 0});
+							$('#text').css('width', textWidthDefault);
+							$('#text').css('font-size', textSize);
+							setTimeout(() => {
+								resizeText(wrapper1);
+							}, 10)
+							TweenMax.to('#textWrapper', .3, {css:{opacity: 1}, delay: .2});
+						}});
+						hidden = true;
+					}
+				}
+
+				const showCheck = () => {
+					timerEnable = scObj['timerEnable'];
+					if (timerEnable == 1) {
+						showTimer();
+					} else {
+						hideTimer();
+					}
+				}
+				
+				const Build = () => {
+					if (navigator.userAgent.indexOf('XSplit') != -1) {
+						var xjs = require('xjs');
+						var App = new xjs.App();
+						var XJSitem;
+						var XJSframe = null;
+
+						xjs.ready().then(xjs.Source.getCurrentSource).then((source) => { source.getItemList().then((items) => {
+							isXsplit = true;
+
+							XJSitem = items[0];
+
+							XJSitem.setBrowserCustomSize(xjs.Rectangle.fromDimensions(1920,1080));
+							XJSitem.setPosition(xjs.Rectangle.fromCoordinates(0,0,1,1));
+							XJSitem.setPositionLocked(true);
+							//XJSitem.setFullDynamicColorRange(true);
+							window.external.SetLocalProperty('prop:Browser60fps','1');					
+							
+							App.getTransition().then((res) => {
+								var currTransition = res._value;
+								if (currTransition.indexOf('.webm') == -1 ) {
+									setTimeout(downtime,300);
+								} else {
+									var transitionDuration = (currTransition.split('*')[1] / 10000);
+									if (!transitionDuration) {
+										transitionDuration = 2000;
+									}
+									setTimeout(downtime,transitionDuration-300);
+								}
+							});
+						})});
+					} else {
+						setTimeout(downtime,300);
+					}
+				}
+				
+				Build();
+
+				const pollHandler = () => {
+					const streamJSON = '../sc/streamcontrol.json';
+					const xhttp = new XMLHttpRequest();
+
+					xhttp.overrideMimeType('application/json');
+
+					xhttp.onreadystatechange = () => {
+						if (xhttp.readyState === 4) {
+							scObj = JSON.parse(xhttp.responseText);
+							downtime();
+						}
+					};
+
+					xhttp.open('GET',streamJSON+'?preventCache='+new Date().getTime());
+					xhttp.send();
+				}
+
+				pollHandler();
+				setInterval(() => {pollHandler();}, 500);
+			}
+
+			window.onload = init();
+
+		</script>
+
+	</body>
+
+</html>

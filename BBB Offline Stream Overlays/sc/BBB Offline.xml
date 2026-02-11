@@ -1,0 +1,163 @@
+<!DOCTYPE StreamControlLayout>
+<layout width="600" height="450" tabbed="1">
+<tab name="Scoreboard">
+	<label x="10" y="15" width="80" height="20">PLAYER 1</label>
+	<label x="10" y="120" width="80" height="20">PLAYER 2</label>
+	<label x="20" y="208" width="80" height="20">Round</label>
+	
+	<lineEdit id="p1Name" x="205" y="10" width="170" height="40" dataSet="players.csv" dataField="1" />
+	<lineEdit id="p1Team" x="100" y="10" width="100" height="40" dataSet="players.csv" dataField="2" master="p1Name" />
+	<lineEdit id="p1Pronouns" x="100" y="55" width="125" height="40" dataField="3" master="p1Name" />
+	<spinBox id="p1Score" x="310" y="55" width="65" height="40" maximum="10" />
+	
+	<lineEdit id="p2Name" x="205" y="105" width="170" height="40" dataSet="players.csv" dataField="1"  />
+	<lineEdit id="p2Team" x="100" y="105" width="100" height="40" dataSet="players.csv" dataField="2" master="p2Name" />
+	<lineEdit id="p2Pronouns" x="100" y="150" width="125" height="40" dataField="3" master="p2Name" />
+	<spinBox id="p2Score" x="310" y="150" width="65" height="40" maximum="10" />
+
+	<comboBox id="round" x="100" y="200" width="275" height="20" dataSet="round.csv" editable="0"></comboBox>
+
+	<button type="swap" x="100" y="245" width="80" height="43" tooltip="Swap the Scores" id="swap1" swapSet1="p1Name,p1Team,p1Pronouns,p1Score" swapSet2="p2Name,p2Team,p2Pronouns,p2Score">Swap</button>
+	<button type="reset" x="190" y="245" width="80" height="43" tooltip="Reset the Scores" id="reset1" reset="p1Score,p2Score">Reset</button>
+	<button type="reset" x="280" y="245" width="80" height="43" tooltip="Clear Match Info" id="reset2" reset="p1Name,p1Team,p1Pronouns,p1Score,p2Name,p2Team,p2Pronouns,p2Score">Clear</button>
+</tab>
+<tab name="Comms">
+	<label x="10" y="15" width="80" height="20">Comms 1</label>
+	<label x="280" y="15" width="80" height="20">Twitter</label>
+	<label x="10" y="65" width="80" height="20">Pronouns</label>
+	<label x="10" y="115" width="80" height="20">Comms 2</label>
+	<label x="280" y="115" width="80" height="20">Twitter</label>
+	<label x="10" y="165" width="80" height="20">Pronouns</label>	
+
+	<lineEdit id="c1Commentary" x="100" y="10" width="170" height="40" dataSet="commentary.csv" dataField="1" /> 
+	<lineEdit id="c1Social" x="350" y="10" width="125" height="40" dataSet="commentary.csv" dataField="2" master="c1Commentary" />
+	<lineEdit id="c1Pronouns" x="100" y="60" width="100" height="40" dataSet="commentary.csv" dataField="3" master="c1Commentary" />
+	<lineEdit id="c2Commentary" x="100" y="110" width="170" height="40" dataSet="commentary.csv" dataField="1" />
+	<lineEdit id="c2Social" x="350" y="110" width="125" height="40" dataSet="commentary.csv" dataField="2" master="c2Commentary" />
+	<lineEdit id="c2Pronouns" x="100" y="160" width="100" height="40" dataSet="commentary.csv" dataField="3" master="c2Commentary" />
+	
+	<button type="swap" id="swap2" x="100" y="220" width="80" height="43" tooltip="Swap Commentary 1 and 2 Info" swapSet1="c1Commentary,c1Social,c1Pronouns" swapSet2="c2Commentary,c2Social,c2Pronouns">Swap</button>
+	<button type="reset" x="190" y="220" width="80" height="43" tooltip="Clear Commentary Info" id="reset3" reset="c1Commentary,c1Social,c1Pronouns,c2Commentary,c2Social,c2Pronouns">Clear</button>
+</tab>
+<tab name="L3rd/Downtime">
+	<label x="10" y="15" width="80" height="25">Top</label>
+	<label x="10" y="65" width="80" height="20">Bottom</label>
+
+	<lineEdit id="L3rdTop" x="80" y="10" width="250" height="40" dataSet="L3rd_Top.csv" dataField="1" /> 
+	<lineEdit id="L3rdBot" x="80" y="65" width="250" height="40" dataSet="L3rd_Bot.csv" dataField="1" /> 
+
+	<button type="reset" x="80" y="115" width="80" height="43" tooltip="Clear The Lower Third" id="reset4" reset="L3rdTop,L3rdBot">Clear</button>
+
+	<label x="80" y="170" width="100" height="20">Downtime</label>
+	<label x="10" y="205" width="60" height="20">Text</label>
+	<lineEdit id="downtime" x="80" y="200" width="200" height="40" dataSet="downtime.csv" />
+	<label x="10" y="250" width="75" height="20">Timer</label>
+		<comboBox id="timerLength" editable="1" x="80" y="245" width="110" height="20">
+			<comboItem>01:00</comboItem>
+			<comboItem>03:00</comboItem>
+			<comboItem selected='1'>05:00</comboItem>
+			<comboItem>10:00</comboItem>
+			<comboItem>15:00</comboItem>
+	</comboBox>
+	<checkBox id="timerEnable" x="200" y="250" width="80" height="25">Show Timer</checkBox>
+	<button type="timestamp" id="timerStart" x="300" y="200" width="115" height="40" saveonclick="1">Start Timer</button>
+</tab>
+<tab name="Bracket">
+<tabSet name="Bracket" width="600" height="335">
+	<tab name="Top 8 Winners" scrollable="1">
+		
+
+		<label x="25" y="15" width="75" height="22">W Semis</label>
+
+		<lineEdit id="w1Top8" x="10" y="55" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW1Top8" x="135" y="55" width="30" height="23" />
+		<lineEdit id="w2Top8" x="10" y="95" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW2Top8" x="135" y="95" width="30" height="23" />
+
+		<lineEdit id="w3Top8" x="10" y="165" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW3Top8" x="135" y="165" width="30" height="23" />
+		<lineEdit id="w4Top8" x="10" y="205" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW4Top8" x="135" y="205" width="30" height="23" />	
+
+
+		<label x="190" y="75" width="100" height="22">W Finals</label>
+
+		<lineEdit id="w1WF" x="170" y="105" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW1WF" x="295" y="105" width="30" height="23" />
+		<lineEdit id="w2WF" x="170" y="145" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />		
+		<checkBox id="cBoxW2WF" x="295" y="145" width="30" height="23" />	
+
+
+		<label x="350" y="75" width="110" height="22">Grand Finals</label>
+
+		<lineEdit id="w1GF" x="340" y="105" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW1GF" x="465" y="105" width="30" height="23" />
+		<lineEdit id="w2GF" x="340" y="145" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />		
+		<checkBox id="cBoxW2GF" x="465" y="145" width="30" height="23" />	
+
+
+		<label x="515" y="75" width="160" height="22">Grand Finals Reset</label>
+
+		<lineEdit id="w1GFR" x="510" y="105" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />		
+		<checkBox id="cBoxW1WF" x="635" y="105" width="30" height="23" />
+		<lineEdit id="w2GFR" x="510" y="145" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW2WF" x="635" y="145" width="30" height="23" />	
+
+
+		<label x="755" y="75" width="125" height="22">Champion</label>
+
+		<lineEdit id="w1Champ" x="750" y="125" width="120" height="20" dataSet="top16Winners.csv" dataField="1" />
+		<checkBox id="cBoxW2WF" x="875" y="125" width="30" height="23" />	
+
+		<button type="reset" x="700" y="200" width="200" height="40" tooltip="Clears Winner's Bracket" id="reset5" reset="w1Top8,w2Top8,w3Top8,w4Top8,w1WF,w2WF,w1GF,w2GF,w1GFR,w2GFR,w1Champ">Clear Winner's Bracket</button>
+		
+	</tab>	
+	<tab name="Top 8 Losers" scrollable="1">
+
+
+		<label x="25" y="15" width="100" height="22">Top 8 LR1</label>
+
+		<lineEdit id="l1Top8R1" x="10" y="55" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL1Top8R1" x="135" y="55" width="30" height="23" />
+		<lineEdit id="l2Top8R1" x="10" y="95" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL2Top8R1" x="135" y="95" width="30" height="23" />
+
+		<lineEdit id="l3Top8R1" x="10" y="165" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL3Top8R1" x="135" y="165" width="30" height="23" />
+		<lineEdit id="l4Top8R1" x="10" y="205" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL4Top8R1" x="135" y="205" width="30" height="23" />
+
+
+		<label x="190" y="15" width="100" height="22">Top 8 LR2</label>
+
+		<lineEdit id="l1Top8R2" x="175" y="55" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL1Top8R2" x="300" y="55" width="30" height="23" />
+		<lineEdit id="l2Top8R2" x="175" y="95" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL2Top8R2" x="300" y="95" width="30" height="23" />
+
+		<lineEdit id="l3Top8R2" x="175" y="165" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL3Top8R2" x="300" y="165" width="30" height="23" />
+		<lineEdit id="l4Top8R2" x="175" y="205" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL4Top8R2" x="300" y="205" width="30" height="23" />
+
+
+		<label x="350" y="75" width="125" height="22">Losers Semis</label>
+
+		<lineEdit id="l1LSF" x="340" y="105" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL1LSF" x="465" y="105" width="30" height="23" />
+		<lineEdit id="l2LSF" x="340" y="145" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL2LSF" x="465" y="145" width="30" height="23" />	
+
+
+		<label x="515" y="75" width="100" height="22">Loser's Finals</label>
+
+		<lineEdit id="l1LF" x="510" y="105" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL1LF" x="635" y="105" width="30" height="23" />
+		<lineEdit id="l2LF" x="510" y="145" width="120" height="20" dataSet="top16Losers.csv" dataField="1" />
+		<checkBox id="cBoxL2LF" x="635" y="145" width="30" height="23" />		
+
+		<button type="reset" x="450" y="200" width="200" height="40" tooltip="Clears Loser's Bracket" id="reset6" reset="l1Top8R1,l2Top8R1,l3Top8R1,l4Top8R1,l1Top8R2,l2Top8R2,l3Top8R2,l4Top8R2,l1LSF,l2LSF,l1LF,l2LF" >Clear Loser's Bracket</button>	
+	</tab>	
+</tabSet>
+</tab>
+</layout>

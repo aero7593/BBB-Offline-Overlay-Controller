@@ -1,0 +1,172 @@
+<html>
+    <head>
+
+         <!--  -->
+        <script src="../js/commentary.js" text="text/javascript" charset="utf-8"></script>
+        <script src="../js/jquery-3.6.3.min.js" text="text/javascript" charset="utf-8"></script>
+        <script src="../js/greensock-js/src/minified/TweenMax.min.js" text="text/javascript" charset="utf-8"></script> 
+        
+
+        <style text="text/CSS">
+
+            @font-face {
+                font-family: "Bitter Italic";
+                src: url(../fonts/Bitter/BITTER-ITALIC.TTF);
+            }
+
+            @font-face {
+                font-family: "Bitter Bold";
+                src: url(../fonts/Bitter/BITTER-BOLD.TTF);
+            }
+
+            @font-face { src:url('../fonts/Strayhorn\ MT\ Extra\ Bold.ttf'); font-family: 'Strayhorn'; }
+
+
+            #c1Wrapper{
+                font-size: 100px;
+                text-align: right;
+            }
+
+            #c2Wrapper{
+                font-size: 100px;
+            }
+
+            body{
+                width: 1920px;
+                height: 1080px;
+                overflow: hidden;
+                background: transparent;
+                padding: 0px;
+                margin: 0px;
+                color: white;
+                text-shadow: 1px 1px 10px black;
+                font-family: "Bitter Bold";
+            }
+
+            .commentary{
+                position: absolute;
+                left: 0px;
+                top: 750px;
+            }
+
+            #commsBG{
+                width: 1920px;
+                height: 1080px;
+            }
+
+            .names{
+                font-family: "Bitter Bold";
+                width: 550px;
+                height: 100px;
+                line-height: 100px;
+                font-size: 100px;
+                vertical-align: auto;
+                font-family: "Strayhorn";
+            }
+
+            #c1Name{
+                position: absolute;
+                top: 880px;
+                left: 230px;
+            }
+
+            #c2Name{
+                position: absolute;
+                top: 880px;
+                left: 1140px;
+            }
+
+            .pronouns{
+                font-size: 40px;
+                width: 430px;
+                height: 40px;
+                font-family: "Bitter Italic";
+            }
+
+            #c1Pronouns{
+                position: absolute;
+                top: 843px;
+                left: 350px;
+            }
+
+            #c2Pronouns{
+                position: absolute;
+                top: 843px;
+                left: 1140px;
+            }
+
+            .twitters{
+                font-size: 40px;
+                line-height: 49px;
+                width: 430px;
+                height: 48px;
+                vertical-align: middle;
+                font-family: "Bitter Italic";
+            }
+
+            #c1Twitter{
+                position: absolute;
+                top: 970px;
+                left: 350px;
+            }
+
+            #c2Twitter{
+                position: absolute;
+                top: 970px;
+                left: 1140px;
+            }
+
+            .logos{
+                width: 200px;
+                height: 200px;
+                position: absolute;
+                left: 860px;
+                top: 815px;
+                opacity: 70%;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="commentaryBackground">
+            <!-- Animations/Backgrounds for commentary 
+            <video id="commsBG" class="commentary" type="video/webm" width="1920" height="350"></video> -->
+            <img id="commsBG" src="../imgs/commsOverlayV1.png"></img>
+        </div>
+
+        <div id="commentaryText">
+            <div id="leftWrapper" class="wrappers">
+                
+                <span id="c1Wrapper" class="wrappers">
+                    <span id="c1Pronouns" class="pronouns"></span>
+                    <span id="c1Twitter" class="twitters"></span>
+                    <span id="c1Name" class="names"></span>
+                </span>
+            </div>
+
+            <div id="rightWrapper" class="wrappers">
+                <span id="c2Twitter" class="twitters"></span>
+                <span id="c2Wrapper" class="wrappers">
+                    <span id="c2Pronouns" class="pronouns"></span>
+                    <span id="c2Name" class="names"></span>
+                </span>
+            </div>
+        </div>
+
+        <div id="logoWrapper">
+            <!-- <img id="logo1" class="logos" src="../images/REAL logos/TC_Bag_TP.png"></img> -->
+        </div>
+
+        <script text="text/javascript">
+            var nameSize = '100px';
+            var twitterPronounsSize = '40px';
+            var logoTime = 500;
+
+        </script>
+    </body>
+
+
+
+
+
+</html>
